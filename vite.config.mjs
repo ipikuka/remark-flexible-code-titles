@@ -11,7 +11,8 @@ export default defineConfig({
         ["json", { file: "coverage.json" }],
         "text",
       ],
-      exclude: ["tests"],
+      include: ["src/**/*.ts"],
+      exclude: ["tests/**", "**/*.spec.ts", "**/*.d.ts"],
       thresholds: {
         lines: 100,
         functions: 100,
