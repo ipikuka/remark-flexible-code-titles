@@ -55,8 +55,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
-    "@vitest/coverage-v8": "^4.1.11",
-    "@vitest/eslint-plugin": "^1.6.27",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/eslint-plugin": "^1.6.28",
     "dedent": "^1.7.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
@@ -78,7 +78,7 @@
     "unified": "^11.0.5",
     "unist-util-find": "^3.0.0",
     "vfile": "^6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "@types/mdast": "^4.0.4",
