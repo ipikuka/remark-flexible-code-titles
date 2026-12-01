@@ -51,6 +51,7 @@ yarn add remark-flexible-code-titles
 **use a colon between language and title without a space**
 
 ```` ```[language]:[title] ````
+
 ```` ```typescript:myfile.ts ````
 
 Say we have the following file, `example.md`, which consists a code block. The code block's language is "javascript" and its title is "file.js" specified _after a colon_ **`:`**
@@ -680,6 +681,8 @@ Thank you for supporting open source! 🙌
   – Remark plugin to remove import and/or export statements (mdxjsEsm)
 - [`remark-mdx-remove-expressions`](https://www.npmjs.com/package/remark-mdx-remove-expressions)
   – Remark plugin to remove MDX expressions within curlybraces {} in MDX content
+- [`remark-underline-u`](https://www.npmjs.com/package/remark-underline-u)
+  – Remark plugin to add `u` element in markdown
 
 ### My Rehype Plugins
 
