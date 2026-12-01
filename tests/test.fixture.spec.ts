@@ -42,27 +42,27 @@ const fixture = dedent`
   js : title{1 ,2 }
   js : title {1,2}
   js : title { 1 , 2 }
-  js:title{1,2}showLineNumbers
-  js:title{1,2} showLineNumbers
-  js:title {1,2} showLineNumbers
+  js:title{1,2}showLineNumbers=8
+  js:title{1,2} showlinenumbers
+  js:title {1,2} show-line-numbers
   js:title { 1, 2} showLineNumbers
-  js:title {1, 2}showLineNumbers
-  js:{1,2}showLineNumbers
+  js:title {1, 2}showlinenumbers
+  js:{1,2}show-line-numbers
   js:{1,2} showLineNumbers
-  js: {1,2} showLineNumbers
-  js: { 1, 2} showLineNumbers
+  js: {1,2} showlinenumbers
+  js: { 1, 2} show-line-numbers
   js: {1, 2}showLineNumbers
-  js :{1,2}showLineNumbers
-  js :{1,2} showLineNumbers
-  js : {1,2} showLineNumbers
-  js : { 1, 2} showLineNumbers
-  js : {1, 2}showLineNumbers
-  js{1,2}showLineNumbers
-  js{1,2} showLineNumbers
-  js {1,2} showLineNumbers
+  js :{1,2}showlinenumbers
+  js :{1,2} show-line-numbers
+  js : {1,2} noLineNumbers
+  js : { 1, 2} nolinenumbers
+  js : {1, 2}no-line-numbers
+  js{1,2}noLineNumbers
+  js{1,2} nolinenumbers
+  js {1,2} no-line-numbers
   js { 1, 2} showLineNumbers
   js {1, 2}showLineNumbers
-  js:showLineNumbers{1,2}
+  js:no-line-numbers{1,2}
   js: showLineNumbers{1,2}
   js :showLineNumbers{1,2}
   js : showLineNumbers{1,2}
@@ -73,20 +73,23 @@ const fixture = dedent`
   js : title showLineNumbers {1 , 2 }
   js :showLineNumbers {1 , 2 }
   js : showLineNumbers {1 , 2 }
-  showLineNumbers{1,2}
-  showLineNumbers {1 , 2 }
+  noLineNumbers{1,2}
+  nolinenumbers {1 , 2 }
   {1,2}showLineNumbers
   {1 , 2}showLineNumbers
-  showLineNumbers{1,2}:title
-  showLineNumbers{1,2} : title
-  showLineNumbers {1 , 2 }:title
+  showLineNumbers=8{1,2}:title
+  showlinenumbers{1,2} : title
+  show-line-numbers {1 , 2 }:title
   showLineNumbers {1 , 2 } :title
-  {1,2}showLineNumbers:title
-  {1,2}showLineNumbers : title
+  {1,2}showLineNumbers=8:title
+  {1,2}noLineNumbers : title
   {1 , 2}showLineNumbers:title
   {1, 2}showLineNumbers :  title
   js:long@title@with@space{1,2}showLineNumbers
   js:long@title@with@space {1,2} showLineNumbers
+  js https://example.com/app.js
+  js title="Note: x"
+  js:app.js https://example.com/app.js
 `;
 
 it("parses the language, title and meta correctly", async () => {
@@ -150,13 +153,13 @@ it("parses the language, title and meta correctly", async () => {
       {
         "_____": "js :",
         "_lang": "js",
-        "_meta": null,
+        "_meta": ":",
         "title": null,
       },
       {
         "_____": " js :",
         "_lang": "js",
-        "_meta": null,
+        "_meta": ":",
         "title": null,
       },
       {
@@ -168,20 +171,20 @@ it("parses the language, title and meta correctly", async () => {
       {
         "_____": "js :title",
         "_lang": "js",
-        "_meta": null,
-        "title": "title",
+        "_meta": ":title",
+        "title": null,
       },
       {
         "_____": "js: title",
         "_lang": "js",
-        "_meta": null,
-        "title": "title",
+        "_meta": "title",
+        "title": null,
       },
       {
         "_____": "js : title",
         "_lang": "js",
-        "_meta": null,
-        "title": "title",
+        "_meta": ": title",
+        "title": null,
       },
       {
         "_____": "js{1,2}",
@@ -258,91 +261,91 @@ it("parses the language, title and meta correctly", async () => {
       {
         "_____": "js :title{1,2}",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ":title {1,2}",
+        "title": null,
       },
       {
         "_____": "js :title{1 ,2 }",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ":title {1,2}",
+        "title": null,
       },
       {
         "_____": "js :title {1,2}",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ":title {1,2}",
+        "title": null,
       },
       {
         "_____": "js :title { 1 , 2 }",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ":title {1,2}",
+        "title": null,
       },
       {
         "_____": "js: title{1,2}",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": "title {1,2}",
+        "title": null,
       },
       {
         "_____": "js: title{1 ,2 }",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": "title {1,2}",
+        "title": null,
       },
       {
         "_____": "js: title {1,2}",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": "title {1,2}",
+        "title": null,
       },
       {
         "_____": "js: title { 1 , 2 }",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": "title {1,2}",
+        "title": null,
       },
       {
         "_____": "js : title{1,2}",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ": title {1,2}",
+        "title": null,
       },
       {
         "_____": "js : title{1 ,2 }",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ": title {1,2}",
+        "title": null,
       },
       {
         "_____": "js : title {1,2}",
         "_lang": "js",
-        "_meta": "{1,2}",
-        "title": "title",
+        "_meta": ": title {1,2}",
+        "title": null,
       },
       {
         "_____": "js : title { 1 , 2 }",
         "_lang": "js",
-        "_meta": "{1,2}",
+        "_meta": ": title {1,2}",
+        "title": null,
+      },
+      {
+        "_____": "js:title{1,2}showLineNumbers=8",
+        "_lang": "js",
+        "_meta": "{1,2} showLineNumbers=8",
         "title": "title",
       },
       {
-        "_____": "js:title{1,2}showLineNumbers",
+        "_____": "js:title{1,2} showlinenumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} showlinenumbers",
         "title": "title",
       },
       {
-        "_____": "js:title{1,2} showLineNumbers",
+        "_____": "js:title {1,2} show-line-numbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
-      },
-      {
-        "_____": "js:title {1,2} showLineNumbers",
-        "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} show-line-numbers",
         "title": "title",
       },
       {
@@ -352,15 +355,15 @@ it("parses the language, title and meta correctly", async () => {
         "title": "title",
       },
       {
-        "_____": "js:title {1, 2}showLineNumbers",
+        "_____": "js:title {1, 2}showlinenumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} showlinenumbers",
         "title": "title",
       },
       {
-        "_____": "js:{1,2}showLineNumbers",
+        "_____": "js:{1,2}show-line-numbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} show-line-numbers",
         "title": null,
       },
       {
@@ -370,15 +373,15 @@ it("parses the language, title and meta correctly", async () => {
         "title": null,
       },
       {
-        "_____": "js: {1,2} showLineNumbers",
+        "_____": "js: {1,2} showlinenumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} showlinenumbers",
         "title": null,
       },
       {
-        "_____": "js: { 1, 2} showLineNumbers",
+        "_____": "js: { 1, 2} show-line-numbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} show-line-numbers",
         "title": null,
       },
       {
@@ -388,51 +391,51 @@ it("parses the language, title and meta correctly", async () => {
         "title": null,
       },
       {
-        "_____": "js :{1,2}showLineNumbers",
+        "_____": "js :{1,2}showlinenumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": ": {1,2} showlinenumbers",
         "title": null,
       },
       {
-        "_____": "js :{1,2} showLineNumbers",
+        "_____": "js :{1,2} show-line-numbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": ": {1,2} show-line-numbers",
         "title": null,
       },
       {
-        "_____": "js : {1,2} showLineNumbers",
+        "_____": "js : {1,2} noLineNumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": ": {1,2} noLineNumbers",
         "title": null,
       },
       {
-        "_____": "js : { 1, 2} showLineNumbers",
+        "_____": "js : { 1, 2} nolinenumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": ": {1,2} nolinenumbers",
         "title": null,
       },
       {
-        "_____": "js : {1, 2}showLineNumbers",
+        "_____": "js : {1, 2}no-line-numbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": ": {1,2} no-line-numbers",
         "title": null,
       },
       {
-        "_____": "js{1,2}showLineNumbers",
+        "_____": "js{1,2}noLineNumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} noLineNumbers",
         "title": null,
       },
       {
-        "_____": "js{1,2} showLineNumbers",
+        "_____": "js{1,2} nolinenumbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} nolinenumbers",
         "title": null,
       },
       {
-        "_____": "js {1,2} showLineNumbers",
+        "_____": "js {1,2} no-line-numbers",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} no-line-numbers",
         "title": null,
       },
       {
@@ -448,9 +451,9 @@ it("parses the language, title and meta correctly", async () => {
         "title": null,
       },
       {
-        "_____": "js:showLineNumbers{1,2}",
+        "_____": "js:no-line-numbers{1,2}",
         "_lang": "js",
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} no-line-numbers",
         "title": null,
       },
       {
@@ -462,13 +465,13 @@ it("parses the language, title and meta correctly", async () => {
       {
         "_____": "js :showLineNumbers{1,2}",
         "_lang": "js",
-        "_meta": "showLineNumbers {1,2}",
+        "_meta": ":showLineNumbers {1,2}",
         "title": null,
       },
       {
         "_____": "js : showLineNumbers{1,2}",
         "_lang": "js",
-        "_meta": "showLineNumbers {1,2}",
+        "_meta": ": showLineNumbers {1,2}",
         "title": null,
       },
       {
@@ -492,37 +495,37 @@ it("parses the language, title and meta correctly", async () => {
       {
         "_____": "js :title showLineNumbers {1 , 2 }",
         "_lang": "js",
-        "_meta": "showLineNumbers {1,2}",
-        "title": "title",
+        "_meta": ":title showLineNumbers {1,2}",
+        "title": null,
       },
       {
         "_____": "js : title showLineNumbers {1 , 2 }",
         "_lang": "js",
-        "_meta": "showLineNumbers {1,2}",
-        "title": "title",
+        "_meta": ": title showLineNumbers {1,2}",
+        "title": null,
       },
       {
         "_____": "js :showLineNumbers {1 , 2 }",
         "_lang": "js",
-        "_meta": "showLineNumbers {1,2}",
+        "_meta": ":showLineNumbers {1,2}",
         "title": null,
       },
       {
         "_____": "js : showLineNumbers {1 , 2 }",
         "_lang": "js",
-        "_meta": "showLineNumbers {1,2}",
+        "_meta": ": showLineNumbers {1,2}",
         "title": null,
       },
       {
-        "_____": "showLineNumbers{1,2}",
+        "_____": "noLineNumbers{1,2}",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} noLineNumbers",
         "title": null,
       },
       {
-        "_____": "showLineNumbers {1 , 2 }",
+        "_____": "nolinenumbers {1 , 2 }",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} nolinenumbers",
         "title": null,
       },
       {
@@ -538,52 +541,52 @@ it("parses the language, title and meta correctly", async () => {
         "title": null,
       },
       {
-        "_____": "showLineNumbers{1,2}:title",
+        "_____": "showLineNumbers=8{1,2}:title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} showLineNumbers=8",
         "title": "title",
       },
       {
-        "_____": "showLineNumbers{1,2} : title",
+        "_____": "showlinenumbers{1,2} : title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
+        "_meta": "{1,2} : title showlinenumbers",
+        "title": null,
       },
       {
-        "_____": "showLineNumbers {1 , 2 }:title",
+        "_____": "show-line-numbers {1 , 2 }:title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
+        "_meta": "{1,2} :title show-line-numbers",
+        "title": null,
       },
       {
         "_____": "showLineNumbers {1 , 2 } :title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
+        "_meta": "{1,2} :title showLineNumbers",
+        "title": null,
+      },
+      {
+        "_____": "{1,2}showLineNumbers=8:title",
+        "_lang": null,
+        "_meta": "{1,2} showLineNumbers=8",
         "title": "title",
       },
       {
-        "_____": "{1,2}showLineNumbers:title",
+        "_____": "{1,2}noLineNumbers : title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
-      },
-      {
-        "_____": "{1,2}showLineNumbers : title",
-        "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
+        "_meta": "{1,2} : title noLineNumbers",
+        "title": null,
       },
       {
         "_____": "{1 , 2}showLineNumbers:title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
+        "_meta": "{1,2} showLineNumbers:title",
+        "title": null,
       },
       {
         "_____": "{1, 2}showLineNumbers :  title",
         "_lang": null,
-        "_meta": "{1,2} showLineNumbers",
-        "title": "title",
+        "_meta": "{1,2} showLineNumbers : title",
+        "title": null,
       },
       {
         "_____": "js:long@title@with@space{1,2}showLineNumbers",
@@ -596,6 +599,24 @@ it("parses the language, title and meta correctly", async () => {
         "_lang": "js",
         "_meta": "{1,2} showLineNumbers",
         "title": "long title with space",
+      },
+      {
+        "_____": "js https://example.com/app.js",
+        "_lang": "js",
+        "_meta": "https://example.com/app.js",
+        "title": null,
+      },
+      {
+        "_____": "js title="Note: x"",
+        "_lang": "js",
+        "_meta": "title="Note: x"",
+        "title": null,
+      },
+      {
+        "_____": "js:app.js https://example.com/app.js",
+        "_lang": "js",
+        "_meta": "https://example.com/app.js",
+        "title": "app.js",
       },
     ]
   `);

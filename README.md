@@ -48,6 +48,11 @@ yarn add remark-flexible-code-titles
 
 ## Usage
 
+**use a colon between language and title without a space**
+
+```` ```[language]:[title] ````
+```` ```typescript:myfile.ts ````
+
 Say we have the following file, `example.md`, which consists a code block. The code block's language is "javascript" and its title is "file.js" specified _after a colon_ **`:`**
 
 ````markdown
@@ -110,6 +115,9 @@ You can use **`remark-flexible-code-titles`** even **without a language**, _sett
 This is a line of pseudo code.
 ```
 ````
+
+> [!NOTE]
+> When a language is provided, the colon **`:`** must be attached directly to the language with no spaces around it, and the title must immediately follow the colon (for example, ```` ```js:file.js ````). Any colons inside the `meta` string are preserved as part of `meta` and are not treated as a title.
 
 ## Options
 

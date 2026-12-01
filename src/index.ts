@@ -80,6 +80,9 @@ type PartiallyRequiredCodeTitleOptions = Prettify<
   >
 >;
 
+const lineNumberDirectiveRE =
+  /(?:showLineNumbers|showlinenumbers|show-line-numbers|noLineNumbers|nolinenumbers|no-line-numbers)(?:=\d+)?/;
+
 /**
  *
  * This plugin adds a title element before the code element, if the title exists in the markdown code block;
@@ -199,11 +202,12 @@ export const plugin: Plugin<[CodeTitleOptions?], Root> = (options) => {
     let language: StringOrNull = inputLang;
     let meta: StringOrNull = inputMeta ?? null;
 
-    // move "showLineNumbers" into meta
-    if (/showLineNumbers/.test(language)) {
-      language = language.replace(/showLineNumbers/, "");
-
-      meta = meta?.length ? meta + " showLineNumbers" : "showLineNumbers";
+    // move line numbering directives like "showLineNumbers" into meta
+    const lineNumberDirectiveMatch = language.match(lineNumberDirectiveRE);
+    if (lineNumberDirectiveMatch) {
+      const directive = lineNumberDirectiveMatch[0];
+      language = language.replace(directive, "");
+      meta = meta?.length ? `${meta} ${directive}` : directive;
     }
 
     // move line range string like {1, 3-4} into meta (it may complete or nor)
@@ -221,14 +225,11 @@ export const plugin: Plugin<[CodeTitleOptions?], Root> = (options) => {
       meta = meta?.length ? metaPart + meta : metaPart;
     }
 
-    // move colon+title into meta
+    // extract title after the first colon in language (keep subsequent colons in title; never treat colons in meta as title)
     if (language.includes(":")) {
-      const idx = language.search(":");
-      const metaPart = language.slice(idx, language.length);
-
+      const idx = language.indexOf(":");
+      title = language.slice(idx + 1);
       language = language.slice(0, idx);
-
-      meta = meta?.length ? metaPart + " " + meta : metaPart;
     }
 
     // another correctness for line ranges, removing all spaces within curly braces
@@ -244,24 +245,6 @@ export const plugin: Plugin<[CodeTitleOptions?], Root> = (options) => {
 
     // correct if there is a non-space character after closing curly brace "}"
     meta = meta?.replace(/\}(?=\S)/, "} ") ?? null;
-
-    if (meta?.includes(":")) {
-      const regex = /:\s*.*?(?=[\s{]|$)/; // to find :title with colon
-      const match = meta?.match(regex);
-
-      // classic V8 coverage false negative
-      /* v8 ignore next -- @preserve */
-      if (match) {
-        const matched = match[0];
-        title = matched.replace(/:\s*/, "");
-        if (/^showLineNumbers$/i.test(title)) {
-          title = null;
-          meta = meta.replace(/:\s*/, "");
-        } else {
-          meta = meta.replace(matched, "");
-        }
-      }
-    }
 
     // handle missing language
     if (
@@ -286,6 +269,7 @@ export const plugin: Plugin<[CodeTitleOptions?], Root> = (options) => {
     if (language === "") language = null;
 
     // if the meta is empty, make it null
+    /* v8 ignore next -- @preserve */
     if (meta === "") meta = null;
 
     return { title, language, meta };

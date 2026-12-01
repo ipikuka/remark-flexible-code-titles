@@ -525,4 +525,49 @@ describe("remark-flexible-code-title", () => {
       "
     `);
   });
+
+  // ******************************************
+  it("treats colons in meta as part of meta rather than title and extracts title only from language", async () => {
+    const input = dedent`
+      \`\`\`js:app.js https://example.com/app.js title="Note: x"
+      x
+      \`\`\`
+    `;
+
+    expect(await process(input)).toMatchInlineSnapshot(`
+      "
+      <div class="remark-code-container">
+        <div class="remark-code-title">app.js</div>
+        <pre><code class="language-js">x
+      </code></pre>
+      </div>
+      "
+    `);
+
+    expect(await process(input, noContainer)).toMatchInlineSnapshot(`
+      "
+      <div class="remark-code-title">app.js</div>
+      <pre><code class="language-js">x
+      </code></pre>
+      "
+    `);
+
+    expect(await process(input, noTitle)).toMatchInlineSnapshot(`
+      "
+      <div class="remark-code-container">
+        <pre><code class="language-js">x
+      </code></pre>
+      </div>
+      "
+    `);
+
+    expect(await process(input, options)).toMatchInlineSnapshot(`
+      "
+      <section class="custom-code-wrapper" data-language="js" title="app.js"><span class="custom-code-title" data-language="js" title="app.js">app.js</span>
+        <pre><code class="language-js">x
+      </code></pre>
+      </section>
+      "
+    `);
+  });
 });
